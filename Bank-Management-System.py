@@ -21,8 +21,7 @@ while True:
     name = input("Enter accoumt holder's name:")
     if name in accounts:
       deposit = int(input("Enter amount to deposit:"))
-      balance = balance + deposit
-      accounts[name] = balance
+      accounts[name] += balance
       print("Money deposited successfully!")
     else:
       print("Account not found")
@@ -31,8 +30,7 @@ while True:
     if name in accounts:
       withdrawl = int(input("Enter Withdrawl amount:"))
       if balance >= withdrawl:
-        balance = balance - withdrawl
-        accounts[name] = balance
+        accounts[name] -= balance
         print("Money withdrawn successfully! ")
       else:
         print("Insufficient balance! ")
