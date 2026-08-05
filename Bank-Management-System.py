@@ -1,48 +1,100 @@
-accounts = {}
+accounts = []
+
 while True:
-  print("\n----- Bank Management System -----")
-  print("1. Create Account")
-  print("2. View Account")
-  print("3. Deposit Money")
-  print("4. Withdraw Money")
-  print("5. DElete Account")
-  print("6. Exit")
+  print("----- Bank Management System -----")
+  print("1. Add Acount")
+  print("2. View Accounts")
+  print("3. Search Account")
+  print("4. Deposit Money")
+  print("5. Withdrawl Money")
+  print("6. Delete Account")
+  print("7. Exit")
 
   choice = input("Enter your choice: ")
+
   if choice == "1":
-    name = input("Enter account holder's name:")
-    balance = int(input("Enter the opening balance:"))
-    accounts[name] = balance
-    print("Account created successfully!")
+    name = input("Enter account holder name: ")
+    account_number = int(input("Enter account number:"))
+    balance = float(input("Enter opening balance: "))
+
+    account = {
+      "name": name,
+      "account_number": account_number,
+      "balance": balance
+    }
+
+    accounts.append(account)
+    print("Account added successfully!")
+
   elif choice == "2":
-    for name,balance in accounts.items():
-      print(name,":",balance)
+    if accounts == []:
+      print("No account found!")
+    else:
+      for account in accounts:
+        print(f"Name: {account['name']}")
+        print(f"Account Number: {account['account_number']}")
+        print(f"Balance: {account['balance']}")
+        print("-"*30)
+
   elif choice == "3":
-    name = input("Enter accoumt holder's name:")
-    if name in accounts:
-      deposit = int(input("Enter amount to deposit:"))
-      accounts[name] += balance
-      print("Money deposited successfully!")
-    else:
-      print("Account not found")
+    account_number = int(input("Enter account number: "))
+    found = False
+
+    for account in accounts:
+      if account["account_number"] == account_number:
+        print(f"Name: {account['name']}")
+        print(f"Account Number: {account['account_number']}")
+        print(f"Balance: {account['balance']}")
+        found = True
+        break
+
+    if found == False:
+      print("Account not found!")
+
   elif choice == "4":
-    name = input("Enter account holder's name:")
-    if name in accounts:
-      withdrawl = int(input("Enter Withdrawl amount:"))
-      if balance >= withdrawl:
-        accounts[name] -= balance
-        print("Money withdrawn successfully! ")
-      else:
-        print("Insufficient balance! ")
-    else:
-      print("Account not found")
+    account_number = int(input("Enter Your account number:"))
+    deposit = float(input("Enter amount to depositL:"))
+    if deposit <= 0:
+      print("invalid amount!")
+    found = False
+    for account in accounts:
+      if account["account_number"] == account_number:
+        account["balance"] += deposit
+        print("Money deposited successfully!")
+        found = True
+        break
+    if found == False:
+      print("Account not found!")    
+
   elif choice == "5":
-    name = input("Enter account holder's name to delete:")
-    if name in accounts:
-      del accounts[name]
-      print("Account deleted successfully!")
-    else:
-      print("Account not found")
+    account_number = int(input("Enter your account number: "))
+    withdrawl = float(input("Enter amount to withdrawl: "))
+    found = False 
+    for account in accounts:
+      if account["account_number"] == account_number:
+        if account["balance"] >= withdrawl:
+         account["balance"] -= withdrawl
+         print("Money withdrawn successfully!")
+         
+        else:
+          print("insufficient balance!")
+        found = True
+        break
+    if found == False:
+      print("Account not found!")
+
   elif choice == "6":
-    print("Goodbye!")
+    account_number = int(input("Enter your account number:"))
+    found = False
+    for account in accounts:
+      if account["account_number"] == account_number:
+        accounts.remove(account)
+        print("Account deleted successfully!")
+        found = True
+        break
+    if found == False:
+      print("Account not found!")
+
+  elif choice == "7":
+    print("Thank you!")
     break
